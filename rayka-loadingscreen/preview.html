@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rayka Loading Screen Preview</title>
+    <link rel="stylesheet" href="./ui/assets/index.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #080b08;
+        color: #fff;
+        font-family: "Quantico";
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .rayka-controls {
+        position: fixed;
+        z-index: 1;
+        top: 16px;
+        right: 16px;
+        display: grid;
+        gap: 10px;
+        width: min(320px, calc(100vw - 32px));
+        padding: 16px;
+        border: 1px solid #8df35d55;
+        border-radius: 10px;
+        background: #101510ed;
+        box-shadow: 0 12px 40px #0009;
+      }
+
+      h1 {
+        margin: 0;
+        color: #a7f276;
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      p {
+        margin: 0;
+        color: #c2c8bf;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      button,
+      input {
+        min-height: 36px;
+        border: 1px solid #ffffff35;
+        border-radius: 6px;
+        background: #ffffff0d;
+        color: #fff;
+        font: inherit;
+        font-size: 12px;
+      }
+
+      button {
+        padding: 0 11px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        border-color: #8df35d;
+        color: #a7f276;
+      }
+
+      input {
+        width: 100%;
+        padding: 0 10px;
+      }
+
+      input:focus-visible,
+      button:focus-visible {
+        outline: 2px solid #8df35d;
+        outline-offset: 2px;
+      }
+
+      #rayka-status {
+        color: #a8b1a3;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="screen" src="./ui/index.html" title="Rayka loading screen"></iframe>
+
+    <section class="rayka-controls" aria-label="Preview controls">
+      <h1>Rayka loading screen preview</h1>
+      <p>Use these controls to simulate the messages normally sent by FiveM.</p>
+      <input id="quick-play-name" aria-label="Quick play name" value="Alex" />
+      <div class="actions">
+        <button id="ready">Show continue prompt</button>
+        <button id="quick-play">Show quick play</button>
+        <button id="patch-fixes">Show patch fixes</button>
+        <button id="hide">Hide screen</button>
+        <button id="reload">Reload preview</button>
+      </div>
+      <p id="rayka-status" role="status">Loading preview…</p>
+    </section>
+
+    <script>
+      const screen = document.getElementById("screen");
+      const quickPlayName = document.getElementById("quick-play-name");
+      const status = document.getElementById("rayka-status");
+
+      function send(message) {
+        screen.contentWindow.postMessage(message, "*");
+      }
+
+      function showPatchFixes() {
+        send({
+          changelog: {
+            days: [
+              {
+                id: "2026-12-27",
+                date: "2026-12-27",
+                visible: true,
+                changes: [
+                  {
+                    text: "Rayka loading screen",
+                    important: true,
+                    tag: "update",
+                    subs: [
+                      "Goje kilo 500",
+                      "Rayka development biste",
+                      "UFC Ilia topuria on tope ba jon jones"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          slides: [
+            "13_Ivy_Delacroix.webp",
+            "15_Pixel_Pete.webp"
+          ],
+          slideBaseUrl: "./assets/fallback/",
+          locale: "en",
+          notice: "Welcome to **Prodigy RP**. Read the rules before you play and have fun.",
+          socials: [
+            { platform: "discord", label: "discord.gg/prodigyrp" },
+            { platform: "website", label: "prodigyrp.net" }
+          ]
+        });
+      }
+
+      screen.addEventListener("load", () => {
+        showPatchFixes();
+        status.textContent = "Screen loaded with patch fixes.";
+      });
+
+      document.getElementById("ready").addEventListener("click", () => {
+        send({ ready: true });
+        status.textContent = "Continue prompt shown.";
+      });
+
+      document.getElementById("quick-play").addEventListener("click", () => {
+        const name = quickPlayName.value.trim() || "Player";
+        send({ ready: true, quickPlay: name });
+        status.textContent = `Quick play prompt shown for ${name}.`;
+      });
+
+      document.getElementById("patch-fixes").addEventListener("click", () => {
+        showPatchFixes();
+        status.textContent = "Patch fixes shown.";
+      });
+
+      document.getElementById("hide").addEventListener("click", () => {
+        send({ hide: true });
+        status.textContent = "Loading screen hidden.";
+      });
+
+      document.getElementById("reload").addEventListener("click", () => {
+        screen.src = "./ui/index.html";
+        status.textContent = "Reloading preview…";
+      });
+    </script>
+  </body>
+</html>

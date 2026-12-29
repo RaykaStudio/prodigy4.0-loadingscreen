@@ -1,0 +1,10 @@
+{
+  "loadscreen": {
+    "patchNotes": "Patchnoteringar",
+    "capturedBy": "Fotograferad av",
+    "continue": "Tryck på <key>Mellanslag</key> för att fortsätta",
+    "quickPlay": "Tryck på <key>Enter</key> för att spela som <name>{{name}}</name>",
+    "previousDay": "Föregående dag",
+    "nextDay": "Nästa dag"
+  }
+}

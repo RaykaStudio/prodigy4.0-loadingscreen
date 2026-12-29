@@ -1,0 +1,21 @@
+{
+  "days": [
+    {
+      "id": "2026-12-27",
+      "date": "2026-12-27",
+      "visible": true,
+      "changes": [
+        {
+          "text": "Rayka loading screen",
+          "important": true,
+          "tag": "update",
+          "subs": [
+            "Fixed loading-screen patch fixes not appearing.",
+            "Improved loading-screen configuration delivery.",
+            "Rayka font added when installed on the system."
+          ]
+        }
+      ]
+    }
+  ]
+}

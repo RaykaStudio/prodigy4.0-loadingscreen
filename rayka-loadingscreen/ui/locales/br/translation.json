@@ -1,0 +1,10 @@
+{
+  "loadscreen": {
+    "patchNotes": "Notas de atualização",
+    "capturedBy": "Capturado por",
+    "continue": "Pressione <key>Espaço</key> para continuar",
+    "quickPlay": "Pressione <key>Enter</key> para jogar como <name>{{name}}</name>",
+    "previousDay": "Dia anterior",
+    "nextDay": "Próximo dia"
+  }
+}
